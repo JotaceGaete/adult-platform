@@ -1,0 +1,79 @@
+name: Supabase Backup to R2
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL 17 client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget ca-certificates gnupg lsb-release gzip rclone
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo wget --quiet -O /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] http://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+
+      - name: Verify pg_dump version
+        run: pg_dump --version
+
+      - name: Dump and Upload
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ACCOUNT_ID: "df2db09c7e5c3e81be99a6984812ac80"
+          BUCKET_NAME: "saasgong"
+        run: |
+          set -euo pipefail
+
+          if [ -z "${SUPABASE_DB_URL:-}" ]; then
+            echo "SUPABASE_DB_URL is empty"
+            exit 1
+          fi
+
+          if [ -z "${R2_ACCESS_KEY_ID:-}" ] || [ -z "${R2_SECRET_ACCESS_KEY:-}" ]; then
+            echo "R2 credentials are missing"
+            exit 1
+          fi
+
+          DATE=$(date +%F_%H-%M)
+          YEAR_MONTH=$(date +%Y/%m)
+          FILE_NAME="supabase-backup-$DATE.sql.gz"
+
+          FINAL_URL="${SUPABASE_DB_URL}"
+          [[ "$FINAL_URL" == *\?* ]] && FINAL_URL="${FINAL_URL}&sslmode=require" || FINAL_URL="${FINAL_URL}?sslmode=require"
+
+          mkdir -p backups
+          /usr/lib/postgresql/17/bin/pg_dump "$FINAL_URL" | gzip > "backups/$FILE_NAME"
+
+          if [ ! -s "backups/$FILE_NAME" ]; then
+            echo "Backup file was not created or is empty"
+            exit 1
+          fi
+
+          SIZE=$(stat -c%s "backups/$FILE_NAME")
+          echo "Backup size: $SIZE bytes"
+
+          if [ "$SIZE" -lt 1024 ]; then
+            echo "Backup file is suspiciously small"
+            exit 1
+          fi
+
+          export RCLONE_CONFIG_R2_TYPE=s3
+          export RCLONE_CONFIG_R2_PROVIDER=Cloudflare
+          export RCLONE_CONFIG_R2_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID"
+          export RCLONE_CONFIG_R2_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY"
+          export RCLONE_CONFIG_R2_ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+
+          rclone copy "backups/$FILE_NAME" "r2:$BUCKET_NAME/backups/$YEAR_MONTH/"
+          rclone ls "r2:$BUCKET_NAME/backups/$YEAR_MONTH/" | tail

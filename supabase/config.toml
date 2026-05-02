@@ -1,0 +1,63 @@
+# Supabase project config (optional).
+# Edge Functions: mp-webhook is a public endpoint called by Mercado Pago; no user JWT.
+[functions.mp-webhook]
+verify_jwt = false
+
+# create-mp-preference validates the JWT itself via supabase.auth.getUser().
+[functions.create-mp-preference]
+verify_jwt = false
+
+# plan-change-preview: same, JWT validated inside for auth.uid().
+[functions.plan-change-preview]
+verify_jwt = false
+
+# Aplica downgrades programados; puede llamarse con JWT o service_role (cron).
+[functions.apply-scheduled-plan-changes]
+verify_jwt = false
+
+# Registro de visitas al catálogo público; sin JWT (llamado desde catálogo anónimo).
+[functions.record-catalog-visit]
+verify_jwt = false
+
+[functions.record-catalog-whatsapp-click]
+verify_jwt = false
+
+# upload-image-r2 valida el JWT dentro de la función con supabase.auth.getUser().
+[functions.upload-image-r2]
+verify_jwt = false
+
+# dLocal Go: integración eliminada. create-dlocal-checkout y dlocal-webhook son stubs 410 (no en uso).
+
+# Mejora de descripción de producto con IA (JWT validado dentro).
+[functions.improve-product-description]
+verify_jwt = false
+
+[functions.dashboard-ai-insights]
+verify_jwt = false
+
+# send-email: TEMPORAL para pruebas sin JWT en desarrollo.
+# Para reactivar la protección JWT, cambiar verify_jwt a true o eliminar esta sección.
+[functions.send-email]
+verify_jwt = false
+
+# send-daily-summary: llamado por cron (pg_cron); sin JWT de usuario.
+[functions.send-daily-summary]
+verify_jwt = false
+
+# generate-og-image: CORS preflight (`OPTIONS`) no incluye el JWT real en el navegador,
+# así que desactivar verify_jwt permite que el handler responda el `OPTIONS` correctamente.
+[functions.generate-og-image]
+verify_jwt = false
+
+# admin-users: JWT y rol admin validados internamente por la función (líneas 29-45).
+# verify_jwt=false es necesario para que el gateway no rechace el CORS preflight:
+# OPTIONS no incluye Authorization, por lo que con verify_jwt=true el gateway
+# devuelve 401 antes de que el handler pueda responder al preflight correctamente.
+[functions.admin-users]
+verify_jwt = false
+
+# admin-impersonate: misma razón que admin-users — JWT y rol admin validados dentro.
+# El preflight OPTIONS no lleva Authorization; con verify_jwt=true el gateway devuelve
+# 401 {"error":"Method not allowed"} antes de que el handler responda al preflight.
+[functions.admin-impersonate]
+verify_jwt = false
