@@ -1,71 +1,72 @@
 import React from "react";
-import VentalinkLogo from "components/branding/VentalinkLogo";
 
-const DEMO_IMAGE_SRC = "/demo-dashboard.png";
+const G = {
+  background: "linear-gradient(135deg,#e91e8c,#ce93d8)",
+  WebkitBackgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  backgroundClip: "text",
+};
 
-/**
- * Columna derecha (solo desktop): marca, captura del panel y testimonio.
- */
+const FEATURES = [
+  { icon: "🎬", label: "Transmisiones en vivo" },
+  { icon: "🔒", label: "Acceso editorial privado" },
+  { icon: "✦",  label: "Contenido exclusivo 24/7" },
+  { icon: "📊", label: "Panel de control unificado" },
+];
+
 export default function LoginBrandPanel() {
   return (
     <aside
       className="hidden lg:flex lg:w-[min(520px,44vw)] xl:w-[min(560px,42%)] flex-col justify-between p-10 xl:p-14 min-h-screen"
-      style={{
-        background: "linear-gradient(155deg, #7C3AED 0%, #6D28D9 45%, #5B21B6 100%)",
-      }}
-      aria-hidden={false}
+      style={{ background: "linear-gradient(160deg,#0e0914 0%,#160a28 55%,#0a0a1a 100%)", position: "relative", overflow: "hidden" }}
     >
-      <div className="flex flex-col flex-1 min-h-0">
-        <div className="flex flex-col items-center w-full mb-10 xl:mb-12">
-          <VentalinkLogo variant="white" width={320} className="w-full max-w-[min(100%,320px)]" />
+      {/* Background decorations */}
+      <div aria-hidden="true" style={{ position: "absolute", top: -60, right: -60, width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle,rgba(233,30,140,.12) 0%,transparent 65%)", filter: "blur(40px)", pointerEvents: "none" }} />
+      <div aria-hidden="true" style={{ position: "absolute", bottom: -40, left: -40, width: 260, height: 260, borderRadius: "50%", background: "radial-gradient(circle,rgba(156,39,176,.1) 0%,transparent 65%)", filter: "blur(40px)", pointerEvents: "none" }} />
+
+      {/* Logo */}
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <span style={{ fontSize: 28, fontWeight: 900, letterSpacing: "-.04em", display: "block", ...G }}>
+          XSTREAM
+        </span>
+      </div>
+
+      {/* Main content */}
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "48px 0", position: "relative", zIndex: 1 }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "rgba(255,59,92,.1)", border: "1px solid rgba(255,59,92,.28)", borderRadius: 5, padding: "4px 12px", marginBottom: 20, width: "fit-content" }}>
+          <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#ff3b5c", animation: "pulse 1.5s ease-in-out infinite" }} />
+          <span style={{ color: "#ff6b80", fontSize: 11, fontWeight: 700, letterSpacing: ".1em" }}>PANEL EDITORIAL</span>
         </div>
 
-        <p
-          className="text-xs font-semibold uppercase tracking-[0.12em] text-violet-200/90 mb-3"
-          style={{ fontFamily: "var(--font-caption)" }}
-        >
-          Panel de control
-        </p>
-        <h2
-          className="text-2xl xl:text-3xl font-bold text-white mb-3 leading-tight"
-          style={{ fontFamily: "var(--font-heading)", letterSpacing: "-0.03em" }}
-        >
-          Todo tu negocio, en un solo lugar
+        <h2 style={{ color: "#fff", fontSize: "clamp(1.6rem,2.8vw,2.2rem)", fontWeight: 900, letterSpacing: "-.03em", lineHeight: 1.15, margin: "0 0 14px" }}>
+          Acceso interno<br />
+          <span style={G}>privado</span>
         </h2>
 
-        <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl shadow-black/20 bg-white/5 mt-2 mb-8 min-h-[220px] max-h-[min(42vh,380px)]">
-          <img
-            src={DEMO_IMAGE_SRC}
-            alt="Vista del panel Walinka: dashboard, productos y pedidos"
-            className="w-full h-full min-h-[220px] max-h-[min(42vh,380px)] object-cover object-top"
-            onError={(e) => {
-              e.target.style.display = "none";
-              const fallback = e.target.parentElement?.querySelector(".demo-fallback");
-              if (fallback) {
-                fallback.classList.remove("hidden");
-                fallback.style.display = "flex";
-              }
-            }}
-          />
-          <div
-            className="demo-fallback hidden absolute inset-0 flex items-center justify-center p-6"
-            style={{ display: "none" }}
-          >
-            <p className="text-white/80 text-sm text-center" style={{ fontFamily: "var(--font-body)" }}>
-              Dashboard · Productos · Pedidos
-            </p>
-          </div>
-        </div>
+        <p style={{ color: "rgba(255,255,255,.5)", fontSize: 14, lineHeight: 1.65, margin: "0 0 36px", maxWidth: 340 }}>
+          Área restringida para editores y administradores autorizados. Gestión de contenido y modelos.
+        </p>
 
-        <blockquote
-          className="mt-auto pt-6 border-t border-white/15"
-          style={{ fontFamily: "var(--font-body)" }}
-        >
-          <p className="text-white/95 text-base xl:text-lg leading-relaxed font-medium">
-            «Únete a +2,400 negocios que ya venden de forma organizada»
-          </p>
-          <footer className="mt-3 text-sm text-violet-200/85">Walinka · WhatsApp + catálogo online</footer>
-        </blockquote>
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          {FEATURES.map(({ icon, label }) => (
+            <div key={label} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <div style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(255,255,255,.05)", border: "1px solid rgba(255,255,255,.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}>
+                {icon}
+              </div>
+              <span style={{ color: "rgba(255,255,255,.7)", fontSize: 13, fontWeight: 500 }}>{label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div style={{ position: "relative", zIndex: 1, paddingTop: 24, borderTop: "1px solid rgba(255,255,255,.07)", display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(233,30,140,.1)", border: "1px solid rgba(233,30,140,.25)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+          <span style={{ color: "#e91e8c", fontSize: 10, fontWeight: 900, letterSpacing: "-.02em" }}>18+</span>
+        </div>
+        <p style={{ color: "rgba(255,255,255,.28)", fontSize: 11, margin: 0, lineHeight: 1.5 }}>
+          Contenido exclusivo para adultos.<br />Acceso restringido por credenciales.
+        </p>
       </div>
     </aside>
   );

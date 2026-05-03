@@ -1,6 +1,6 @@
 {
-  "name": "catalogowhatsapp",
-  "version": "0.1.0",
+  "name": "adult-platform",
+  "version": "1.0.0",
   "private": true,
   "dependencies": {
     "@dhiwise/component-tagger": "^1.0.14",

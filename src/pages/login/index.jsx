@@ -114,10 +114,10 @@ export default function Login() {
   // Show nothing while checking auth state
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: 'var(--color-background)' }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ background: '#08080f' }}>
         <svg className="animate-spin" width={32} height={32} viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10" stroke="rgba(124,58,237,0.2)" strokeWidth="3" />
-          <path d="M12 2a10 10 0 0 1 10 10" stroke="#7C3AED" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="10" stroke="rgba(233,30,140,0.2)" strokeWidth="3" />
+          <path d="M12 2a10 10 0 0 1 10 10" stroke="#e91e8c" strokeWidth="3" strokeLinecap="round" />
         </svg>
       </div>
     );
@@ -126,10 +126,7 @@ export default function Login() {
   return (
     <div
       className="min-h-screen flex flex-col lg:flex-row lg:flex-row-reverse"
-      style={{
-        background:
-          'linear-gradient(180deg, #fafafa 0%, #ffffff 35%, rgba(245,243,255,0.5) 100%)',
-      }}
+      style={{ background: '#08080f' }}
     >
       <div className="flex-1 flex flex-col items-center justify-center px-5 py-10 md:px-10 md:py-12 lg:px-14 min-h-0">
         <LoginForm
