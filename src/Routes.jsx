@@ -45,6 +45,8 @@ import TermsPage from './pages/legal/TermsPage';
 import PrivacyPage from './pages/legal/PrivacyPage';
 import RefundsPage from './pages/legal/RefundsPage';
 import DLocalReturnPage from './pages/billing-dlocal-return';
+import ModelProfilePage from './pages/model-profile/index';
+import ModelVaultPage from './pages/model-profile/ModelVaultPage';
 import { useAuth } from './contexts/AuthContext';
 
 /**
@@ -120,6 +122,8 @@ const Routes = () => {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/refunds" element={<RefundsPage />} />
+            <Route path="/model/:slug" element={<ModelProfilePage />} />
+            <Route path="/model/:slug/vault" element={<ModelVaultPage />} />
             <Route path="/catalog/:slug" element={<PublicCatalog />} />
             <Route path="/catalog/:slug/checkout" element={<OrderConfirmation />} />
             <Route path="/catalogo/:slug/ofertas" element={<PublicOffers />} />
