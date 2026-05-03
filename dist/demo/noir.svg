@@ -1,0 +1,24 @@
+<svg width="720" height="1040" viewBox="0 0 720 1040" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="1040" rx="48" fill="#050816"/>
+  <rect width="720" height="1040" rx="48" fill="url(#bg)"/>
+  <circle cx="146" cy="172" r="180" fill="#67E8F9" fill-opacity="0.22"/>
+  <circle cx="580" cy="858" r="214" fill="#A855F7" fill-opacity="0.18"/>
+  <rect x="94" y="120" width="532" height="760" rx="32" fill="url(#frame)" fill-opacity="0.38" stroke="rgba(255,255,255,0.18)"/>
+  <path d="M250 770C250 614.257 376.257 488 532 488H596V770H250Z" fill="#0F172A"/>
+  <path d="M164 446C164 336.648 252.648 248 362 248V248C471.352 248 560 336.648 560 446V814H284C217.726 814 164 760.274 164 694V446Z" fill="#A5F3FC"/>
+  <circle cx="362" cy="384" r="90" fill="#F7D7BF"/>
+  <path d="M256 392C256 327.935 307.935 276 372 276H384C448.065 276 500 327.935 500 392V442H256V392Z" fill="#0F172A"/>
+  <rect x="220" y="534" width="252" height="218" rx="110" fill="#0F172A"/>
+  <text x="86" y="936" fill="white" font-family="Arial, sans-serif" font-size="56" font-weight="700">Noir Muse</text>
+  <text x="86" y="986" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="26" letter-spacing="4">BEHIND THE SCENES</text>
+  <defs>
+    <linearGradient id="bg" x1="108" y1="62" x2="610" y2="948" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1B2A"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="360" y1="120" x2="360" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+</svg>

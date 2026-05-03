@@ -1,0 +1,23 @@
+<svg width="720" height="1040" viewBox="0 0 720 1040" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="1040" rx="48" fill="#07111F"/>
+  <rect width="720" height="1040" rx="48" fill="url(#bg)"/>
+  <circle cx="152" cy="150" r="180" fill="#7DD3FC" fill-opacity="0.24"/>
+  <circle cx="584" cy="844" r="196" fill="#F472B6" fill-opacity="0.16"/>
+  <rect x="94" y="120" width="532" height="760" rx="32" fill="url(#frame)" fill-opacity="0.38" stroke="rgba(255,255,255,0.18)"/>
+  <path d="M198 438C198 330.305 285.305 243 393 243V243C500.695 243 588 330.305 588 438V814H310C247.039 814 198 764.961 198 702V438Z" fill="#BAE6FD"/>
+  <circle cx="380" cy="384" r="90" fill="#F8D8C1"/>
+  <path d="M262 394C262 330.487 313.487 279 377 279H398C461.513 279 513 330.487 513 394V438H262V394Z" fill="#0F172A"/>
+  <rect x="246" y="544" width="254" height="212" rx="110" fill="#1D4ED8"/>
+  <text x="86" y="936" fill="white" font-family="Arial, sans-serif" font-size="56" font-weight="700">Valentina Noir</text>
+  <text x="86" y="986" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="26" letter-spacing="4">LIVE SESSIONS</text>
+  <defs>
+    <linearGradient id="bg" x1="96" y1="80" x2="622" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10233B"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="360" y1="120" x2="360" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+</svg>

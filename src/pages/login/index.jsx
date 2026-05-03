@@ -15,6 +15,13 @@ export default function Login() {
   const [authError, setAuthError] = useState(null);
   const [forgotPasswordSuccess, setForgotPasswordSuccess] = useState(false);
   const [forgotPasswordLoading, setForgotPasswordLoading] = useState(false);
+  const redirectParam = new URLSearchParams(location.search).get('redirect');
+  const safeRedirectParam =
+    redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//')
+      ? redirectParam
+      : null;
+  const requestedPath = location?.state?.from?.pathname || safeRedirectParam || null;
+  const isCreatorRequestedPath = requestedPath?.startsWith('/creator') || requestedPath?.startsWith('/model');
 
   useEffect(() => {
     recordSiteVisit({ path: '/login', attribution: collectVisitAttribution() }).catch(() => {});
@@ -31,6 +38,11 @@ export default function Login() {
 
     // Evita navegar a dashboard sin resolver primero si existe negocio.
     if (businessLoading) return;
+
+    if (isCreatorRequestedPath && requestedPath) {
+      navigate(requestedPath, { replace: true });
+      return;
+    }
 
     if (business) {
       navigate('/dashboard', { replace: true });

@@ -6,9 +6,11 @@ import AnimatedLayout from "components/AnimatedLayout";
 import NotFound from "pages/NotFound";
 import RequireAdmin from "components/RequireAdmin";
 import RequireAuth from "components/RequireAuth";
+import RequireAuthCreator from "components/RequireAuthCreator";
 import SessionExpiredHandler from "components/SessionExpiredHandler";
 import CountrySelectPage from "./pages/country-select";
 import BusinessRegistration from './pages/business-registration';
+import HomePage from './pages/home';
 import LandingPage from './pages/landing-page';
 import BusinessConfiguration from './pages/business-configuration';
 import CompleteBusinessSetupPage from './pages/complete-business-setup';
@@ -45,6 +47,15 @@ import TermsPage from './pages/legal/TermsPage';
 import PrivacyPage from './pages/legal/PrivacyPage';
 import RefundsPage from './pages/legal/RefundsPage';
 import DLocalReturnPage from './pages/billing-dlocal-return';
+import CreatorDashboardPage from './pages/creator-dashboard';
+import CreatorProfilePage from './pages/creator-profile';
+import CreatorGalleryPage from './pages/creator-gallery';
+import AffiliateModelPage from './pages/affiliate-model';
+import ModelVaultPage from './pages/model-vault';
+import CreatorPostEditorPage from './pages/creator-post-editor';
+import CreatorSettingsPage from './pages/creator-settings';
+import CreatorSalesPage from './pages/creator-sales';
+import CreatorSubscribersPage from './pages/creator-subscribers';
 import { useAuth } from './contexts/AuthContext';
 
 /**
@@ -89,7 +100,7 @@ const Routes = () => {
         <RouterRoutes>
           <Route element={<AnimatedLayout />}>
             <Route path="/billing/dlocal/return" element={<DLocalReturnPage />} />
-			<Route path="/" element={<GoRootEntry />} />
+			<Route path="/" element={<HomePage />} />
             <Route path="/elegir-pais" element={<CountrySelectPage />} />
             <Route path="/business-registration" element={<BusinessRegistration />} />
             <Route path="/register" element={<BusinessRegistration />} />
@@ -120,6 +131,18 @@ const Routes = () => {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/refunds" element={<RefundsPage />} />
+            <Route path="/creator/dashboard" element={<RequireAuthCreator><CreatorDashboardPage /></RequireAuthCreator>} />
+            <Route path="/creator/posts/new" element={<RequireAuthCreator><CreatorPostEditorPage /></RequireAuthCreator>} />
+            <Route path="/creator/models/new" element={<RequireAuthCreator><CreatorPostEditorPage /></RequireAuthCreator>} />
+            <Route path="/creator/models/:modelId" element={<RequireAuthCreator><CreatorPostEditorPage /></RequireAuthCreator>} />
+            <Route path="/creator/settings" element={<RequireAuthCreator><CreatorSettingsPage /></RequireAuthCreator>} />
+            <Route path="/creator/sales" element={<RequireAuthCreator><CreatorSalesPage /></RequireAuthCreator>} />
+            <Route path="/creator/subscribers" element={<RequireAuthCreator><CreatorSubscribersPage /></RequireAuthCreator>} />
+            <Route path="/creator/model/:slug/private" element={<CreatorGalleryPage />} />
+            <Route path="/creator/model/:slug" element={<CreatorProfilePage />} />
+            <Route path="/m/:slug" element={<AffiliateModelPage />} />
+            <Route path="/model/:slug/vault" element={<ModelVaultPage />} />
+            <Route path="/model/:slug" element={<AffiliateModelPage />} />
             <Route path="/catalog/:slug" element={<PublicCatalog />} />
             <Route path="/catalog/:slug/checkout" element={<OrderConfirmation />} />
             <Route path="/catalogo/:slug/ofertas" element={<PublicOffers />} />

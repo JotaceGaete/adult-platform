@@ -7,6 +7,8 @@ import { isOnboardingComplete, getMissingOnboardingFields } from '../lib/country
 const EXEMPT_PATHS = [
   '/business-configuration',
   '/complete-business-setup',
+  '/creator',
+  '/model',
   '/auth/callback',
   '/auth-callback',
   '/logout',

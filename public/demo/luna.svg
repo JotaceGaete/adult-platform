@@ -1,0 +1,24 @@
+<svg width="720" height="1040" viewBox="0 0 720 1040" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="1040" rx="48" fill="#10061B"/>
+  <rect width="720" height="1040" rx="48" fill="url(#bg)"/>
+  <circle cx="560" cy="170" r="180" fill="#F472B6" fill-opacity="0.28"/>
+  <circle cx="180" cy="860" r="210" fill="#22D3EE" fill-opacity="0.18"/>
+  <rect x="94" y="120" width="532" height="760" rx="32" fill="url(#frame)" fill-opacity="0.36" stroke="rgba(255,255,255,0.18)"/>
+  <path d="M246 468C246 360.304 333.304 273 441 273V273C548.696 273 636 360.304 636 468V520C636 676.849 508.849 804 352 804H246V468Z" fill="#F9A8D4"/>
+  <path d="M186 438C186 337.485 267.485 256 368 256V256C468.515 256 550 337.485 550 438V814H304C238.83 814 186 761.17 186 696V438Z" fill="#1E293B"/>
+  <circle cx="372" cy="382" r="92" fill="#F8D6C0"/>
+  <path d="M286 394C286 332.144 336.144 282 398 282H408C469.856 282 520 332.144 520 394V458H286V394Z" fill="#12070F"/>
+  <rect x="246" y="544" width="248" height="204" rx="110" fill="#6D28D9"/>
+  <text x="86" y="936" fill="white" font-family="Arial, sans-serif" font-size="56" font-weight="700">Luna Velvet</text>
+  <text x="86" y="986" fill="#CFFAFE" font-family="Arial, sans-serif" font-size="26" letter-spacing="4">CONTENIDO EXCLUSIVO</text>
+  <defs>
+    <linearGradient id="bg" x1="76" y1="84" x2="620" y2="952" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#29103D"/>
+      <stop offset="1" stop-color="#050816"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="360" y1="120" x2="360" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+</svg>

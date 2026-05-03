@@ -1,0 +1,23 @@
+<svg width="720" height="1040" viewBox="0 0 720 1040" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="1040" rx="48" fill="#12070A"/>
+  <rect width="720" height="1040" rx="48" fill="url(#bg)"/>
+  <circle cx="552" cy="158" r="170" fill="#FDBA74" fill-opacity="0.3"/>
+  <circle cx="188" cy="838" r="204" fill="#F472B6" fill-opacity="0.16"/>
+  <rect x="94" y="120" width="532" height="760" rx="32" fill="url(#frame)" fill-opacity="0.38" stroke="rgba(255,255,255,0.18)"/>
+  <path d="M190 440C190 332.857 276.857 246 384 246V246C491.143 246 578 332.857 578 440V814H306C242.487 814 190 761.513 190 698V440Z" fill="#FED7AA"/>
+  <circle cx="372" cy="382" r="88" fill="#F8D6C0"/>
+  <path d="M258 392C258 327.382 310.382 275 375 275H400C464.618 275 517 327.382 517 392V442H258V392Z" fill="#3F1D0D"/>
+  <rect x="244" y="534" width="248" height="214" rx="104" fill="#EA580C"/>
+  <text x="86" y="936" fill="white" font-family="Arial, sans-serif" font-size="56" font-weight="700">Sienna Rae</text>
+  <text x="86" y="986" fill="#FED7AA" font-family="Arial, sans-serif" font-size="26" letter-spacing="4">PACKS Y COMUNIDAD</text>
+  <defs>
+    <linearGradient id="bg" x1="84" y1="92" x2="614" y2="950" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B140F"/>
+      <stop offset="1" stop-color="#12070A"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="360" y1="120" x2="360" y2="880" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.03"/>
+    </linearGradient>
+  </defs>
+</svg>

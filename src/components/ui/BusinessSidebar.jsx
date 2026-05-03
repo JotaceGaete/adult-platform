@@ -1,50 +1,36 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Icon from 'components/AppIcon';
-import VCheckIsotype from 'components/branding/VCheckIsotype';
-import VentalinkLogo from 'components/branding/VentalinkLogo';
 import MobileBottomNav from 'components/MobileBottomNav';
 import FloatingActionButton from 'components/FloatingActionButton';
 import { useAuth } from '../../contexts/AuthContext';
-import { getPlanLabel } from '../../constants/plans';
-import { buildWhatsAppUrl } from '../../utils/whatsapp';
-import { openWhatsAppUrl } from '../../utils/openWhatsAppUrl';
-import { SUPPORT_WHATSAPP_NUMBER } from '../../config/support';
-
-const NAV_ITEMS = [
-  { label: 'Mi tienda', path: '/dashboard', icon: 'Store' },
-  { label: 'Productos', path: '/product-management', icon: 'Package' },
-  { label: 'Pedidos', path: '/orders', icon: 'ShoppingCart' },
-  { label: 'Historial pedidos', path: '/orders/historial', icon: 'History' },
-  { label: 'Configuración', path: '/business-configuration', icon: 'Settings' },
-  { label: 'Diseño', path: '/design', icon: 'Palette' },
-  { label: 'Plan y facturación', path: '/planes', icon: 'CreditCard' },
-  { label: 'Ayuda', path: '/ayuda', icon: 'HelpCircle' },
-];
 
 export default function BusinessSidebar({ isCollapsed = false, onCollapsedChange }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, business, signOut, isAdmin, isImpersonating, stopImpersonation } = useAuth();
+  const { user, signOut } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(isCollapsed);
-  const [expandedItems, setExpandedItems] = useState({});
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const userMenuRef = useRef(null);
 
   useEffect(() => { setCollapsed(isCollapsed); }, [isCollapsed]);
   useEffect(() => { setMobileOpen(false); }, [location?.pathname]);
+
   useEffect(() => {
-    const handleResize = () => { if (window.innerWidth >= 1024) setMobileOpen(false); };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   useEffect(() => {
     if (!userMenuOpen) return;
-    const handleClickOutside = (e) => {
-      if (userMenuRef?.current && !userMenuRef?.current?.contains(e?.target)) setUserMenuOpen(false);
+    const handleClickOutside = (event) => {
+      if (userMenuRef?.current && !userMenuRef.current.contains(event?.target)) {
+        setUserMenuOpen(false);
+      }
     };
     const id = setTimeout(() => document.addEventListener('click', handleClickOutside), 0);
     return () => {
@@ -53,6 +39,12 @@ export default function BusinessSidebar({ isCollapsed = false, onCollapsedChange
     };
   }, [userMenuOpen]);
 
+  const navItems = [
+    { label: 'Modelos', path: '/creator/dashboard', icon: 'LayoutDashboard' },
+    { label: 'Nuevo modelo', path: '/creator/models/new', icon: 'SquarePen' },
+    { label: 'Ayuda', path: '/ayuda', icon: 'CircleHelp' },
+  ];
+
   const handleLogout = async () => {
     setUserMenuOpen(false);
     setMobileOpen(false);
@@ -60,41 +52,12 @@ export default function BusinessSidebar({ isCollapsed = false, onCollapsedChange
     navigate('/login');
   };
 
-  const handleOpenProfile = () => {
-    setUserMenuOpen(false);
-    setProfileOpen(true);
-  };
-
   const handleGoTo = (path) => {
+    if (!path || path === '#') return;
     setUserMenuOpen(false);
     setMobileOpen(false);
     navigate(path);
   };
-
-  const handleCancelRequest = () => {
-    const businessNameForMessage = business?.name != null ? String(business.name) : '';
-    const userEmailForMessage = user?.email != null ? String(user.email) : '';
-    const planForMessage = planLabel != null ? String(planLabel) : '';
-    const countryForMessage = business?.country != null ? String(business.country) : '';
-    const message = `Hola, quiero solicitar la cancelación de mi suscripción en Walinka.
-
-Negocio: ${businessNameForMessage}
-Email: ${userEmailForMessage}
-Plan: ${planForMessage}
-País: ${countryForMessage}
-
-Motivo (opcional):`;
-    const url = buildWhatsAppUrl(message, SUPPORT_WHATSAPP_NUMBER);
-    openWhatsAppUrl(url);
-    setUserMenuOpen(false);
-  };
-
-  const userInitial = business?.name?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || 'U';
-  const userLabel = business?.name || user?.email || 'Mi Negocio';
-  const userEmail = user?.email || 'Sin email';
-  const planLabel = getPlanLabel(business?.planSlug);
-  const businessWhatsApp = business?.whatsapp || '';
-  const businessCountry = business?.country || business?.countryCodeDb || '';
 
   const handleCollapse = () => {
     const next = !collapsed;
@@ -102,388 +65,136 @@ Motivo (opcional):`;
     onCollapsedChange?.(next);
   };
 
-  const handleNavClick = (item) => {
-    if (item?.subItems) {
-      setExpandedItems(prev => ({ ...prev, [item?.path]: !prev?.[item?.path] }));
-      if (collapsed) { setCollapsed(false); onCollapsedChange?.(false); }
-    } else {
-      navigate(item?.path);
-    }
-  };
+  const isActive = (path) =>
+    location?.pathname === path || location?.pathname?.startsWith(path + '/');
 
-  const isActive = (path) => location?.pathname === path || location?.pathname?.startsWith(path + '/');
-  const isParentActive = (item) => {
-    if (isActive(item?.path)) return true;
-    if (item?.subItems) return item?.subItems?.some(sub => isActive(sub?.path));
-    return false;
-  };
+  const userInitial = user?.email?.charAt(0)?.toUpperCase() || 'A';
+  const userLabel = user?.email || 'Admin';
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full bg-white">
-      {/* Logo */}
+    <div className="flex h-full flex-col bg-white">
       <div className={`sidebar-header ${collapsed ? 'justify-center' : ''}`}>
         {collapsed ? (
-          <div className="sidebar-logo">
-            <VCheckIsotype variant="embedded" size={20} title="Walinka" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-950">
+            <Icon name="ShieldCheck" size={18} color="#FFFFFF" />
           </div>
         ) : (
           <div className="min-w-0 flex-1 overflow-hidden">
-            <VentalinkLogo variant="default" height={28} className="max-w-full [&_svg]:max-w-full" />
-            <span className="block text-xs mt-1 truncate" style={{ color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>
-              Panel de Negocios
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-slate-950">
+                <Icon name="ShieldCheck" size={18} color="#FFFFFF" />
+              </div>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-slate-950">Affiliate CMS</p>
+                <p className="truncate text-xs text-slate-500">Panel interno</p>
+              </div>
+            </div>
+            <span className="mt-1 block truncate text-xs" style={{ color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>
+              Gestión privada de modelos y contenidos
             </span>
           </div>
         )}
       </div>
 
-      {/* Navigation */}
-      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2" aria-label="Navegación principal">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden py-3 px-2" aria-label="Navegación CMS">
         <ul className="space-y-0.5" role="list">
-          {NAV_ITEMS?.map((item) => {
-            const active = isParentActive(item);
-            const expanded = expandedItems?.[item?.path];
+          {navItems.map((item) => {
+            const active = isActive(item.path);
             return (
-              <li key={item?.path} role="listitem">
+              <li key={item.path} role="listitem">
                 <button
-                  onClick={() => handleNavClick(item)}
-                  aria-current={active && !item?.subItems ? 'page' : undefined}
-                  aria-expanded={item?.subItems ? expanded : undefined}
-                  title={collapsed ? item?.label : undefined}
+                  onClick={() => handleGoTo(item.path)}
+                  aria-current={active ? 'page' : undefined}
+                  title={collapsed ? item.label : undefined}
                   className={[
                     'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
                     'min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-150',
-                    active
-                      ? 'text-primary font-semibold' :'text-muted-foreground hover:text-foreground hover:bg-muted',
-                    active ? 'active' : '',
+                    active ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
                     collapsed ? 'justify-center' : '',
-                  ]?.join(' ')}
+                  ].join(' ')}
                   style={{
                     fontFamily: 'var(--font-caption)',
                     backgroundColor: active ? 'rgba(124, 58, 237, 0.07)' : undefined,
                   }}
                 >
                   <Icon
-                    name={item?.icon}
+                    name={item.icon}
                     size={17}
                     color={active ? 'var(--color-primary)' : 'currentColor'}
                     className="flex-shrink-0"
                   />
-                  {!collapsed && (
-                    <>
-                      <span className="flex-1 text-left truncate">{item?.label}</span>
-                      {item?.subItems && (
-                        <Icon name={expanded ? 'ChevronUp' : 'ChevronDown'} size={13} color="currentColor" className="flex-shrink-0 opacity-50" />
-                      )}
-                    </>
-                  )}
+                  {!collapsed && <span className="flex-1 text-left truncate">{item.label}</span>}
                 </button>
-                {item?.subItems && !collapsed && expanded && (
-                  <ul className="mt-0.5 ml-8 space-y-0.5" role="list">
-                    {item?.subItems?.map((sub) => {
-                      const subActive = isActive(sub?.path);
-                      return (
-                        <li key={sub?.path} role="listitem">
-                          <button
-                            onClick={() => navigate(sub?.path)}
-                            aria-current={subActive ? 'page' : undefined}
-                            className={[
-                              'w-full text-left px-3 py-2 rounded-md text-xs transition-all duration-150',
-                              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                              subActive ? 'text-primary font-semibold bg-violet-50' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
-                            ]?.join(' ')}
-                            style={{ fontFamily: 'var(--font-caption)' }}
-                          >
-                            {sub?.label}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
               </li>
             );
           })}
-          {isAdmin && (
-            <>
-              {/* ── OPERACIÓN ── */}
-              <li role="listitem" className="pt-2 mt-2 border-t" style={{ borderColor: 'var(--color-border)' }}>
-                {!collapsed && (
-                  <span className="block px-3 pb-1 text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--color-error)', fontFamily: 'var(--font-caption)', opacity: 0.7 }}>
-                    Operación
-                  </span>
-                )}
-              </li>
-              {[
-                { label: 'Negocios',           path: '/admin/businesses', icon: 'Store',      match: (p) => p.startsWith('/admin/businesses') },
-                { label: 'Pagos y suscripciones', path: '/admin/payments', icon: 'CreditCard', match: (p) => p === '/admin/payments' },
-                { label: 'Usuarios',           path: '/admin/users',     icon: 'Users',      match: (p) => p.startsWith('/admin/users') },
-              ].map(item => {
-                const active = item.match(location?.pathname || '');
-                return (
-                  <li key={item.path} role="listitem">
-                    <button
-                      onClick={() => navigate(item.path)}
-                      aria-current={active ? 'page' : undefined}
-                      className={[
-                        'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
-                        'min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-150',
-                        active ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
-                        collapsed ? 'justify-center' : '',
-                      ].join(' ')}
-                      style={{ fontFamily: 'var(--font-caption)', backgroundColor: active ? 'rgba(239,68,68,0.07)' : undefined }}
-                      title={collapsed ? item.label : undefined}
-                    >
-                      <Icon name={item.icon} size={17} color={active ? 'var(--color-error)' : 'currentColor'} className="flex-shrink-0" />
-                      {!collapsed && <span className="flex-1 text-left truncate">{item.label}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-
-              {/* ── CONFIGURACIÓN ── */}
-              <li role="listitem" className="pt-2 mt-1">
-                {!collapsed && (
-                  <span className="block px-3 pb-1 text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--color-error)', fontFamily: 'var(--font-caption)', opacity: 0.7 }}>
-                    Configuración
-                  </span>
-                )}
-              </li>
-              {[
-                { label: 'Rubros y categorías', path: '/admin/config/rubros', icon: 'Tag', match: (p) => p.startsWith('/admin/config') },
-              ].map(item => {
-                const active = item.match(location?.pathname || '');
-                return (
-                  <li key={item.path} role="listitem">
-                    <button
-                      onClick={() => navigate(item.path)}
-                      aria-current={active ? 'page' : undefined}
-                      className={[
-                        'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
-                        'min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-150',
-                        active ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
-                        collapsed ? 'justify-center' : '',
-                      ].join(' ')}
-                      style={{ fontFamily: 'var(--font-caption)', backgroundColor: active ? 'rgba(239,68,68,0.07)' : undefined }}
-                      title={collapsed ? item.label : undefined}
-                    >
-                      <Icon name={item.icon} size={17} color={active ? 'var(--color-error)' : 'currentColor'} className="flex-shrink-0" />
-                      {!collapsed && <span className="flex-1 text-left truncate">{item.label}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-
-              {/* ── ANALYTICS ── */}
-              <li role="listitem" className="pt-2 mt-1">
-                {!collapsed && (
-                  <span className="block px-3 pb-1 text-[10px] font-bold uppercase tracking-widest" style={{ color: 'var(--color-error)', fontFamily: 'var(--font-caption)', opacity: 0.7 }}>
-                    Analytics
-                  </span>
-                )}
-              </li>
-              {[
-                { label: 'Auditoría', path: '/admin/audit-log', icon: 'ClipboardList', match: (p) => p === '/admin/audit-log' },
-                { label: 'Emails',    path: '/admin/emails',    icon: 'Mail',          match: (p) => p === '/admin/emails' },
-              ].map(item => {
-                const active = item.match(location?.pathname || '');
-                return (
-                  <li key={item.path} role="listitem">
-                    <button
-                      onClick={() => navigate(item.path)}
-                      aria-current={active ? 'page' : undefined}
-                      className={[
-                        'nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium',
-                        'min-h-[42px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-150',
-                        active ? 'text-primary font-semibold' : 'text-muted-foreground hover:text-foreground hover:bg-muted',
-                        collapsed ? 'justify-center' : '',
-                      ].join(' ')}
-                      style={{ fontFamily: 'var(--font-caption)', backgroundColor: active ? 'rgba(239,68,68,0.07)' : undefined }}
-                      title={collapsed ? item.label : undefined}
-                    >
-                      <Icon name={item.icon} size={17} color={active ? 'var(--color-error)' : 'currentColor'} className="flex-shrink-0" />
-                      {!collapsed && <span className="flex-1 text-left truncate">{item.label}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </>
-          )}
         </ul>
       </nav>
 
-      {/* Footer — menú de usuario */}
-      <div className="p-2 border-t" style={{ borderColor: 'var(--color-border)' }} ref={userMenuRef}>
-        {!collapsed ? (
-          <div className="relative">
-            {userMenuOpen && (
-              <div
-                className="absolute bottom-full left-0 right-0 mb-1 py-1 rounded-lg border shadow-lg overflow-hidden"
-                style={{ backgroundColor: '#FFFFFF', borderColor: 'var(--color-border)', zIndex: 9999 }}
-              >
-                <div
-                  className="px-3 py-2.5 border-b"
-                  style={{ borderColor: 'var(--color-border)', fontFamily: 'var(--font-caption)' }}
-                >
-                  <p className="text-xs font-semibold truncate" style={{ color: 'var(--color-foreground)' }}>{userLabel}</p>
-                  <p className="text-xs truncate" style={{ color: 'var(--color-muted-foreground)' }}>{userEmail}</p>
-                  <p className="text-xs truncate mt-0.5" style={{ color: 'var(--color-muted-foreground)' }}>Plan: {planLabel}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleOpenProfile(); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="User" size={14} color="var(--color-muted-foreground)" />
-                  Ver perfil
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleGoTo('/planes'); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="CreditCard" size={14} color="var(--color-muted-foreground)" />
-                  Plan y facturación
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleCancelRequest(); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="MessageCircle" size={14} color="var(--color-muted-foreground)" />
-                  Solicitar cancelación
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleGoTo('/ayuda'); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="HelpCircle" size={14} color="var(--color-muted-foreground)" />
-                  Soporte
-                </button>
-                {isAdmin && isImpersonating && (
-                  <button
-                    type="button"
-                    onClick={(e) => { e.stopPropagation(); stopImpersonation(); setUserMenuOpen(false); }}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                  >
-                    <Icon name="UserX" size={14} color="var(--color-muted-foreground)" />
-                    Salir de modo admin
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleLogout(); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="LogOut" size={14} color="var(--color-muted-foreground)" />
-                  Cerrar sesión
-                </button>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); setUserMenuOpen((prev) => !prev); }}
-              className="flex items-center gap-3 px-3 py-2.5 rounded-lg w-full hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              style={{ backgroundColor: 'var(--color-muted)' }}
-              aria-expanded={userMenuOpen}
-              aria-haspopup="true"
-              aria-label="Menú de usuario"
+      <div className="border-t p-2" style={{ borderColor: 'var(--color-border)' }} ref={userMenuRef}>
+        <div className="relative">
+          {userMenuOpen && !collapsed && (
+            <div
+              className="absolute bottom-full left-0 right-0 mb-1 overflow-hidden rounded-lg border py-1 shadow-lg"
+              style={{ backgroundColor: '#FFFFFF', borderColor: 'var(--color-border)', zIndex: 9999 }}
             >
               <div
-                className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-xs font-bold text-white"
-                style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%)' }}
+                className="border-b px-3 py-2.5"
+                style={{ borderColor: 'var(--color-border)', fontFamily: 'var(--font-caption)' }}
               >
-                {userInitial}
+                <p className="truncate text-xs font-semibold" style={{ color: 'var(--color-foreground)' }}>{userLabel}</p>
+                <p className="truncate text-xs" style={{ color: 'var(--color-muted-foreground)' }}>Administrador autenticado</p>
               </div>
-              <div className="flex-1 overflow-hidden text-left">
-                <p className="text-xs font-semibold text-foreground truncate" style={{ fontFamily: 'var(--font-caption)' }}>{userLabel}</p>
-                <p className="text-xs truncate" style={{ color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>{getPlanLabel(business?.planSlug)}</p>
-              </div>
-              <Icon name={userMenuOpen ? 'ChevronUp' : 'ChevronDown'} size={13} color="var(--color-muted-foreground)" className="flex-shrink-0" />
-            </button>
-          </div>
-        ) : (
-          <div className="relative flex justify-center py-1">
-            {userMenuOpen && (
-              <div
-                className="absolute bottom-full left-0 right-0 mb-1 py-1 rounded-lg border shadow-lg"
-                style={{ backgroundColor: '#FFFFFF', borderColor: 'var(--color-border)', minWidth: '160px', zIndex: 9999 }}
+              <button
+                type="button"
+                onClick={(event) => { event.stopPropagation(); handleGoTo('/ayuda'); }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
               >
-                <div
-                  className="px-3 py-2.5 border-b"
-                  style={{ borderColor: 'var(--color-border)', fontFamily: 'var(--font-caption)' }}
-                >
-                  <p className="text-xs font-semibold truncate" style={{ color: 'var(--color-foreground)' }}>{userLabel}</p>
-                  <p className="text-xs truncate" style={{ color: 'var(--color-muted-foreground)' }}>{userEmail}</p>
-                  <p className="text-xs truncate mt-0.5" style={{ color: 'var(--color-muted-foreground)' }}>Plan: {planLabel}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleOpenProfile(); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="User" size={14} color="var(--color-muted-foreground)" />
-                  Ver perfil
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleGoTo('/planes'); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="CreditCard" size={14} color="var(--color-muted-foreground)" />
-                  Plan y facturación
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleCancelRequest(); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="MessageCircle" size={14} color="var(--color-muted-foreground)" />
-                  Solicitar cancelación
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleGoTo('/ayuda'); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="HelpCircle" size={14} color="var(--color-muted-foreground)" />
-                  Soporte
-                </button>
-                <button
-                  type="button"
-                  onClick={(e) => { e.stopPropagation(); handleLogout(); }}
-                  className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
-                >
-                  <Icon name="LogOut" size={14} color="var(--color-muted-foreground)" />
-                  Cerrar sesión
-                </button>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={(e) => { e.stopPropagation(); setUserMenuOpen((prev) => !prev); }}
-              className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                <Icon name="CircleHelp" size={14} color="var(--color-muted-foreground)" />
+                Centro de ayuda
+              </button>
+              <button
+                type="button"
+                onClick={(event) => { event.stopPropagation(); handleLogout(); }}
+                className="w-full flex items-center gap-3 px-3 py-2.5 text-left text-sm hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                style={{ fontFamily: 'var(--font-caption)', color: 'var(--color-foreground)' }}
+              >
+                <Icon name="LogOut" size={14} color="var(--color-muted-foreground)" />
+                Cerrar sesión
+              </button>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={(event) => { event.stopPropagation(); setUserMenuOpen((prev) => !prev); }}
+            className={`flex ${collapsed ? 'justify-center h-8 w-8 mx-auto' : 'w-full items-center gap-3 px-3 py-2.5'} rounded-lg transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+            style={{
+              backgroundColor: collapsed ? 'transparent' : 'var(--color-muted)',
+              color: collapsed ? '#FFFFFF' : undefined,
+            }}
+            aria-expanded={userMenuOpen}
+            aria-haspopup="true"
+            aria-label="Menú de usuario"
+            title={collapsed ? userLabel : undefined}
+          >
+            <div
+              className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
               style={{ background: 'linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%)' }}
-              title={userLabel}
-              aria-expanded={userMenuOpen}
-              aria-haspopup="true"
-              aria-label="Menú de usuario"
             >
               {userInitial}
-            </button>
-          </div>
-        )}
+            </div>
+            {!collapsed && (
+              <>
+                <div className="flex-1 overflow-hidden text-left">
+                  <p className="truncate text-xs font-semibold text-foreground" style={{ fontFamily: 'var(--font-caption)' }}>{userLabel}</p>
+                  <p className="truncate text-xs" style={{ color: 'var(--color-muted-foreground)', fontFamily: 'var(--font-caption)' }}>CMS interno</p>
+                </div>
+                <Icon name={userMenuOpen ? 'ChevronUp' : 'ChevronDown'} size={13} color="var(--color-muted-foreground)" className="flex-shrink-0" />
+              </>
+            )}
+          </button>
+        </div>
         <button
           onClick={handleCollapse}
           className="hidden lg:flex w-full items-center justify-center mt-1.5 p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -493,50 +204,11 @@ Motivo (opcional):`;
           <Icon name={collapsed ? 'PanelLeftOpen' : 'PanelLeftClose'} size={15} color="currentColor" />
         </button>
       </div>
-      {profileOpen && (
-        <div
-          className="fixed inset-0 z-modal"
-          style={{ backgroundColor: 'rgba(15,23,42,0.45)' }}
-          onClick={() => setProfileOpen(false)}
-        >
-          <div className="w-full h-full flex items-center justify-center p-4">
-            <div
-              className="w-full max-w-md rounded-2xl border shadow-xl p-5"
-              style={{ backgroundColor: '#FFFFFF', borderColor: 'var(--color-border)', fontFamily: 'var(--font-caption)' }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-sm font-bold" style={{ color: 'var(--color-foreground)' }}>Perfil</h3>
-                <button
-                  type="button"
-                  onClick={() => setProfileOpen(false)}
-                  className="w-8 h-8 rounded-lg hover:bg-muted flex items-center justify-center transition-colors"
-                  aria-label="Cerrar perfil"
-                >
-                  <Icon name="X" size={15} color="var(--color-muted-foreground)" />
-                </button>
-              </div>
-              <div className="space-y-2 text-sm">
-                <p style={{ color: 'var(--color-foreground)' }}><span className="font-semibold">Negocio:</span> {userLabel}</p>
-                <p style={{ color: 'var(--color-foreground)' }}><span className="font-semibold">Email:</span> {userEmail}</p>
-                {businessWhatsApp ? (
-                  <p style={{ color: 'var(--color-foreground)' }}><span className="font-semibold">WhatsApp:</span> {businessWhatsApp}</p>
-                ) : null}
-                {businessCountry ? (
-                  <p style={{ color: 'var(--color-foreground)' }}><span className="font-semibold">País:</span> {businessCountry}</p>
-                ) : null}
-                <p style={{ color: 'var(--color-foreground)' }}><span className="font-semibold">Plan:</span> {planLabel}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 
   return (
     <>
-      {/* Mobile hamburger — centrado verticalmente en el header (60px), respeta safe area */}
       <button
         onClick={() => setMobileOpen(true)}
         className="lg:hidden fixed z-navigation w-11 h-11 flex items-center justify-center rounded-2xl bg-white/95 backdrop-blur-md border-0 text-foreground hover:bg-muted transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring shadow-[0_4px_20px_rgba(0,0,0,0.08)] ring-1 ring-slate-200/70"
@@ -550,7 +222,6 @@ Motivo (opcional):`;
         <Icon name="Menu" size={18} color="currentColor" />
       </button>
 
-      {/* Mobile overlay */}
       {mobileOpen && (
         <div
           className="lg:hidden fixed inset-0 z-modal overlay-enter"
@@ -560,7 +231,6 @@ Motivo (opcional):`;
         />
       )}
 
-      {/* Mobile drawer — respeta safe area superior */}
       {mobileOpen && (
         <aside
           className="lg:hidden fixed top-0 left-0 h-full z-modal border-r"
@@ -574,13 +244,10 @@ Motivo (opcional):`;
           }}
           aria-label="Menú de navegación"
         >
-          <div
-            className="absolute right-4"
-            style={{ top: 'calc(var(--safe-area-top) + 16px)' }}
-          >
+          <div className="absolute right-4" style={{ top: 'calc(var(--safe-area-top) + 16px)' }}>
             <button
               onClick={() => setMobileOpen(false)}
-              className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-lg transition-colors hover:bg-muted"
               aria-label="Cerrar menú"
             >
               <Icon name="X" size={16} color="var(--color-foreground)" />
@@ -590,7 +257,6 @@ Motivo (opcional):`;
         </aside>
       )}
 
-      {/* Desktop sidebar: no ocupar espacio en móvil; solo visible desde lg */}
       <aside
         className="sidebar-desktop hidden lg:flex flex-col fixed top-0 left-0 h-full z-navigation border-r"
         style={{
@@ -605,10 +271,8 @@ Motivo (opcional):`;
         <SidebarContent />
       </aside>
 
-      {/* Mobile bottom navigation */}
       <MobileBottomNav />
-      {/* FAB: Add product — visible on mobile on main app pages */}
-      <FloatingActionButton to="/product-editor" label="Agregar producto" icon="Plus" />
+      <FloatingActionButton to="/creator/models/new" label="Nuevo modelo" icon="Plus" />
     </>
   );
 }
