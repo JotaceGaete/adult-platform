@@ -1,450 +1,224 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { liveModels, affiliateModels } from "../../../data/affiliateModels";
+import { affiliateModels, liveModels } from "../../../data/affiliateModels";
 
-function ModelAvatar({ model }) {
-  const [imgError, setImgError] = useState(false);
+const FALLBACK_CLASS = ["xh-fallback-0","xh-fallback-1","xh-fallback-2","xh-fallback-3",
+  "xh-fallback-4","xh-fallback-5","xh-fallback-6","xh-fallback-7"];
 
+const fallbackClass = (name) => FALLBACK_CLASS[name.charCodeAt(0) % FALLBACK_CLASS.length];
+
+function MicroAvatar({ model, zIndex }) {
+  const [err, setErr] = useState(false);
   return (
-    <div
-      style={{
-        position: "relative",
-        borderRadius: 16,
-        overflow: "hidden",
-        aspectRatio: "3/4",
-        background: `linear-gradient(160deg, rgba(233,30,140,0.25) 0%, rgba(156,39,176,0.15) 100%)`,
-        border: "1px solid rgba(255,255,255,0.12)",
-        boxShadow: "0 8px 32px rgba(0,0,0,0.4)",
-        cursor: "pointer",
-      }}
-    >
-      {!imgError ? (
-        <img
-          src={model.image}
-          alt={model.name}
-          onError={() => setImgError(true)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      ) : (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "linear-gradient(160deg, rgba(233,30,140,0.3) 0%, rgba(156,39,176,0.2) 100%)",
-          }}
-        >
-          <span style={{ fontSize: 36, opacity: 0.4 }}>✦</span>
-        </div>
-      )}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: 10,
-          left: 10,
-          right: 10,
-        }}
-      >
-        {model.isLive && (
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 5,
-              background: "rgba(255,59,92,0.9)",
-              borderRadius: 4,
-              padding: "2px 7px",
-              marginBottom: 4,
-            }}
-          >
-            <div className="xh-live-dot" style={{ width: 6, height: 6 }} />
-            <span style={{ fontSize: 10, fontWeight: 800, color: "#fff", letterSpacing: "0.05em" }}>EN VIVO</span>
-          </div>
-        )}
-        <p style={{ color: "#fff", fontSize: 12, fontWeight: 700, margin: 0, lineHeight: 1.2 }}>
-          {model.name}
-        </p>
-      </div>
+    <div style={{
+      width: 38, height: 38, borderRadius: "50%",
+      overflow: "hidden", flexShrink: 0,
+      border: "2px solid rgba(8,8,15,0.9)",
+      position: "relative", zIndex,
+    }}>
+      {!err
+        ? <img src={model.image} alt={model.name} onError={() => setErr(true)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        : <div className={fallbackClass(model.name)} style={{ width: "100%", height: "100%" }} />
+      }
     </div>
   );
 }
 
 export default function HeroSection() {
+  const [bgErr, setBgErr] = useState(false);
   const [mounted, setMounted] = useState(false);
   const navigate = useNavigate();
-  const featured = liveModels.slice(0, 1)[0] || affiliateModels[0];
+
+  // Most-viewed live model as featured backdrop
+  const featured = [...affiliateModels].sort((a, b) => b.viewers - a.viewers)[0];
+  const liveStrip = liveModels.slice(0, 5);
 
   useEffect(() => {
-    const t = setTimeout(() => setMounted(true), 80);
+    const t = setTimeout(() => setMounted(true), 60);
     return () => clearTimeout(t);
   }, []);
 
   return (
-    <section
-      style={{
-        position: "relative",
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        overflow: "hidden",
-        background: "#08080f",
-        paddingTop: 64,
-      }}
-    >
-      {/* Background gradient orbs */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      >
-        <div
-          className="xh-glow-orb"
-          style={{
-            position: "absolute",
-            top: "15%",
-            left: "-10%",
-            width: "55vw",
-            height: "55vw",
-            maxWidth: 700,
-            maxHeight: 700,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(233,30,140,0.18) 0%, transparent 65%)",
-            filter: "blur(40px)",
-          }}
-        />
-        <div
-          className="xh-glow-orb"
-          style={{
-            position: "absolute",
-            top: "40%",
-            right: "-5%",
-            width: "40vw",
-            height: "40vw",
-            maxWidth: 500,
-            maxHeight: 500,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(156,39,176,0.16) 0%, transparent 65%)",
-            filter: "blur(40px)",
-            animationDelay: "3s",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: "10%",
-            left: "30%",
-            width: "30vw",
-            height: "30vw",
-            maxWidth: 400,
-            maxHeight: 400,
-            borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(233,30,140,0.08) 0%, transparent 65%)",
-            filter: "blur(60px)",
-          }}
-        />
-        {/* Subtle grid pattern */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-            maskImage: "radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%)",
-            WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%)",
-          }}
-        />
+    <section style={{
+      position: "relative",
+      minHeight: "100vh",
+      overflow: "hidden",
+      background: "#08080f",
+      display: "flex",
+      alignItems: "center",
+      paddingTop: 64,
+    }}>
+      {/* ── Full-bleed background ───────────────────────────── */}
+      <div style={{ position: "absolute", inset: 0, zIndex: 0 }}>
+        {!bgErr
+          ? <img
+              src={featured.heroImage || featured.image}
+              alt=""
+              aria-hidden="true"
+              onError={() => setBgErr(true)}
+              style={{
+                width: "100%", height: "100%",
+                objectFit: "cover", objectPosition: "center 20%",
+              }}
+            />
+          : <div className={fallbackClass(featured.name)}
+              style={{ width: "100%", height: "100%" }} />
+        }
+
+        {/* Left-heavy gradient so text stays readable */}
+        <div style={{
+          position: "absolute", inset: 0,
+          background: "linear-gradient(100deg, rgba(8,8,15,.97) 0%, rgba(8,8,15,.88) 28%, rgba(8,8,15,.55) 52%, rgba(8,8,15,.1) 75%, transparent 100%)",
+        }} />
+        {/* Bottom fade into next section */}
+        <div style={{
+          position: "absolute", bottom: 0, left: 0, right: 0, height: 200,
+          background: "linear-gradient(to top, #08080f 0%, transparent 100%)",
+        }} />
+        {/* Top vignette */}
+        <div style={{
+          position: "absolute", top: 0, left: 0, right: 0, height: 140,
+          background: "linear-gradient(to bottom, rgba(8,8,15,.65) 0%, transparent 100%)",
+        }} />
       </div>
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: 1,
-          width: "100%",
-          maxWidth: 1280,
-          margin: "0 auto",
-          padding: "64px 24px",
-          display: "flex",
-          flexDirection: "column",
-          gap: 48,
-        }}
-        className="lg:flex-row lg:items-center lg:gap-16"
-      >
-        {/* Left: text + CTAs */}
-        <div
-          style={{
-            flex: "1 1 0",
-            opacity: mounted ? 1 : 0,
-            transform: mounted ? "translateY(0)" : "translateY(20px)",
-            transition: "opacity 0.6s ease, transform 0.6s ease",
-          }}
-        >
+      {/* ── Content ────────────────────────────────────────── */}
+      <div style={{
+        position: "relative", zIndex: 1,
+        width: "100%", maxWidth: 1400,
+        margin: "0 auto",
+        padding: "clamp(60px, 8vw, 100px) clamp(24px, 5vw, 64px)",
+      }}>
+        <div style={{
+          maxWidth: 660,
+          opacity: mounted ? 1 : 0,
+          transform: mounted ? "translateY(0)" : "translateY(22px)",
+          transition: "opacity .65s ease, transform .65s ease",
+        }}>
           {/* Live badge */}
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              background: "rgba(255,59,92,0.1)",
-              border: "1px solid rgba(255,59,92,0.3)",
-              borderRadius: 6,
-              padding: "6px 12px",
-              marginBottom: 24,
-            }}
-          >
+          <div style={{
+            display: "inline-flex", alignItems: "center", gap: 8,
+            background: "rgba(255,59,92,.12)",
+            border: "1px solid rgba(255,59,92,.35)",
+            borderRadius: 6, padding: "6px 14px", marginBottom: 28,
+          }}>
             <div className="xh-live-dot" />
-            <span style={{ color: "#ff6b80", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em" }}>
+            <span style={{ color: "#ff6b80", fontSize: 12, fontWeight: 700, letterSpacing: ".1em" }}>
               {liveModels.length} MODELOS EN VIVO AHORA
             </span>
           </div>
 
-          <h1
-            style={{
-              fontSize: "clamp(2.6rem, 6vw, 5rem)",
-              fontWeight: 900,
-              lineHeight: 1.05,
-              letterSpacing: "-0.035em",
-              color: "#fff",
-              margin: "0 0 20px",
-            }}
-          >
-            Descubre
-            <br />
-            <span
-              style={{
-                background: "linear-gradient(135deg, #e91e8c 0%, #ce93d8 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
+          {/* ── HEADLINE ──────────────────────────────────── */}
+          <h1 style={{
+            fontSize: "clamp(3.4rem, 8.5vw, 6.8rem)",
+            fontWeight: 900,
+            lineHeight: .94,
+            letterSpacing: "-.04em",
+            color: "#fff",
+            margin: "0 0 26px",
+          }}>
+            Descubre<br />
+            <span style={{
+              background: "linear-gradient(130deg, #e91e8c 0%, #ce93d8 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}>
               experiencias
-            </span>
-            <br />
+            </span><br />
             en vivo
           </h1>
 
-          <p
-            style={{
-              color: "rgba(255,255,255,0.58)",
-              fontSize: "clamp(15px, 2vw, 18px)",
-              lineHeight: 1.65,
-              maxWidth: 480,
-              margin: "0 0 36px",
-            }}
-          >
-            Las mejores modelos del momento transmitiendo en tiempo real. Acceso directo a contenido exclusivo y shows privados.
+          <p style={{
+            color: "rgba(255,255,255,.52)",
+            fontSize: "clamp(15px, 2.2vw, 18px)",
+            lineHeight: 1.65,
+            maxWidth: 440,
+            margin: "0 0 40px",
+          }}>
+            Las mejores modelos transmitiendo en tiempo real. Shows privados y contenido exclusivo disponibles ahora.
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-            <a href="#modelos" className="xh-btn-primary">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          {/* CTAs */}
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+            <a href="#modelos" className="xh-btn-primary"
+              style={{ fontSize: 16, padding: "16px 34px" }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
               Explorar ahora
             </a>
-            <a href="#en-vivo" className="xh-btn-outline">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              Ver destacadas
+            <a href="#en-vivo" className="xh-btn-outline"
+              style={{ fontSize: 16, padding: "16px 34px" }}>
+              Ver en vivo
             </a>
           </div>
 
-          {/* Stats row */}
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: 24,
-              marginTop: 48,
-              paddingTop: 32,
-              borderTop: "1px solid rgba(255,255,255,0.07)",
-            }}
-          >
-            {[
-              { value: "500+", label: "Modelos activas" },
-              { value: "24/7", label: "Transmisiones en vivo" },
-              { value: "100%", label: "Contenido exclusivo" },
-            ].map(({ value, label }) => (
-              <div key={label}>
-                <p
-                  style={{
-                    fontSize: 24,
-                    fontWeight: 800,
-                    color: "#fff",
-                    margin: 0,
-                    background: "linear-gradient(135deg, #e91e8c, #ce93d8)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text",
-                  }}
-                >
-                  {value}
-                </p>
-                <p style={{ color: "rgba(255,255,255,0.45)", fontSize: 12, margin: 0, marginTop: 2 }}>{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Right: model grid */}
-        <div
-          style={{
-            flex: "1 1 0",
-            opacity: mounted ? 1 : 0,
-            transform: mounted ? "translateY(0)" : "translateY(30px)",
-            transition: "opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s",
-          }}
-        >
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(2, 1fr)",
-              gridTemplateRows: "repeat(2, auto)",
-              gap: 12,
-              maxWidth: 520,
-              marginLeft: "auto",
-            }}
-          >
-            {/* Large featured card */}
-            <div
-              style={{ gridRow: "1 / 3" }}
-              onClick={() => navigate(`/model/${featured.slug}`)}
-            >
-              <ModelAvatarLarge model={featured} />
+          {/* Live model strip */}
+          <div style={{
+            marginTop: 56,
+            display: "flex", alignItems: "center", gap: 14,
+            paddingTop: 32,
+            borderTop: "1px solid rgba(255,255,255,.07)",
+          }}>
+            <div style={{ display: "flex" }}>
+              {liveStrip.map((m, i) => (
+                <div key={m.id} style={{ marginLeft: i === 0 ? 0 : -10 }}>
+                  <MicroAvatar model={m} zIndex={liveStrip.length - i} />
+                </div>
+              ))}
             </div>
-            {/* Two smaller cards */}
-            {affiliateModels.slice(1, 3).map((m) => (
-              <div
-                key={m.id}
-                onClick={() => navigate(`/model/${m.slug}`)}
-                style={{ cursor: "pointer" }}
-              >
-                <ModelAvatar model={m} />
-              </div>
-            ))}
+            <div>
+              <p style={{ color: "#fff", fontSize: 13, fontWeight: 700, margin: 0 }}>
+                {liveStrip.slice(0, 3).map(m => m.name.split(" ")[0]).join(", ")} y más
+              </p>
+              <p style={{ color: "rgba(255,255,255,.38)", fontSize: 12, margin: 0, marginTop: 2 }}>
+                Transmitiendo en este momento
+              </p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Bottom fade */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: 0,
-          right: 0,
-          height: 120,
-          background: "linear-gradient(to bottom, transparent, #08080f)",
-          zIndex: 1,
-          pointerEvents: "none",
-        }}
-      />
+      {/* ── Featured name badge — bottom-right ─────────────── */}
+      <div style={{
+        position: "absolute",
+        bottom: "clamp(32px, 5vw, 52px)",
+        right: "clamp(24px, 5vw, 52px)",
+        zIndex: 1, textAlign: "right",
+        opacity: mounted ? 1 : 0,
+        transition: "opacity .8s ease .2s",
+      }}>
+        <p style={{
+          color: "rgba(255,255,255,.3)", fontSize: 10, fontWeight: 700,
+          letterSpacing: ".12em", margin: "0 0 5px", textTransform: "uppercase",
+        }}>
+          Destacada
+        </p>
+        <p style={{ color: "#fff", fontSize: 22, fontWeight: 900, margin: "0 0 10px", letterSpacing: "-.02em" }}>
+          {featured.name}
+        </p>
+        <button className="xh-btn-sm" onClick={() => navigate(`/model/${featured.slug}`)}>
+          Ver perfil →
+        </button>
+      </div>
+
+      {/* ── Scroll hint ─────────────────────────────────────── */}
+      <div style={{
+        position: "absolute", bottom: 28, left: "50%",
+        transform: "translateX(-50%)", zIndex: 1,
+        display: "flex", flexDirection: "column", alignItems: "center", gap: 4,
+        opacity: mounted ? .45 : 0, transition: "opacity 1s ease .5s",
+      }}>
+        <span style={{ color: "rgba(255,255,255,.5)", fontSize: 10, letterSpacing: ".12em", textTransform: "uppercase" }}>
+          Scroll
+        </span>
+        <svg width="16" height="20" viewBox="0 0 16 24" fill="none" stroke="rgba(255,255,255,.45)" strokeWidth="1.5">
+          <rect x="1" y="1" width="14" height="20" rx="7" />
+          <line x1="8" y1="6" x2="8" y2="10" strokeLinecap="round" />
+        </svg>
+      </div>
     </section>
-  );
-}
-
-function ModelAvatarLarge({ model }) {
-  const [imgError, setImgError] = useState(false);
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        borderRadius: 20,
-        overflow: "hidden",
-        height: "100%",
-        minHeight: 380,
-        background: "linear-gradient(160deg, rgba(233,30,140,0.3) 0%, rgba(156,39,176,0.2) 100%)",
-        border: "1px solid rgba(255,255,255,0.14)",
-        boxShadow: "0 12px 48px rgba(233,30,140,0.2), 0 4px 16px rgba(0,0,0,0.5)",
-      }}
-    >
-      {!imgError ? (
-        <img
-          src={model.heroImage || model.image}
-          alt={model.name}
-          onError={() => setImgError(true)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      ) : (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <span style={{ fontSize: 56, opacity: 0.3 }}>✦</span>
-        </div>
-      )}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.1) 50%, transparent 100%)",
-        }}
-      />
-      <div style={{ position: "absolute", top: 14, left: 14 }}>
-        {model.isLive && (
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              background: "rgba(255,59,92,0.92)",
-              borderRadius: 5,
-              padding: "4px 10px",
-            }}
-          >
-            <div className="xh-live-dot" style={{ width: 7, height: 7 }} />
-            <span style={{ fontSize: 11, fontWeight: 800, color: "#fff", letterSpacing: "0.08em" }}>EN VIVO</span>
-          </div>
-        )}
-      </div>
-      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: 20 }}>
-        <p style={{ color: "#fff", fontWeight: 800, fontSize: 18, margin: "0 0 4px", lineHeight: 1.2 }}>
-          {model.name}
-        </p>
-        <p style={{ color: "rgba(255,255,255,0.65)", fontSize: 12, margin: "0 0 12px", lineHeight: 1.4 }}>
-          {model.tagline}
-        </p>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <span style={{ color: "rgba(255,255,255,0.5)", fontSize: 12 }}>
-            👁 {model.viewers.toLocaleString()} viendo
-          </span>
-          <span
-            style={{
-              background: "linear-gradient(135deg, #e91e8c, #9c27b0)",
-              borderRadius: 6,
-              padding: "5px 12px",
-              color: "#fff",
-              fontSize: 12,
-              fontWeight: 700,
-            }}
-          >
-            Ver ahora →
-          </span>
-        </div>
-      </div>
-    </div>
   );
 }

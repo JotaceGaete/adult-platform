@@ -3,39 +3,23 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { affiliateModels } from "../../data/affiliateModels";
 import "../../pages/home/home.css";
 
-function GalleryThumb({ src, alt }) {
+const FALLBACK = ["xh-fallback-0","xh-fallback-1","xh-fallback-2","xh-fallback-3",
+  "xh-fallback-4","xh-fallback-5","xh-fallback-6","xh-fallback-7"];
+const fb = (name) => FALLBACK[name.charCodeAt(0) % FALLBACK.length];
+
+function GalleryThumb({ src, modelName }) {
   const [err, setErr] = useState(false);
   return (
-    <div
-      style={{
-        borderRadius: 12,
-        overflow: "hidden",
-        aspectRatio: "1/1",
-        background: "rgba(255,255,255,0.04)",
-        border: "1px solid rgba(255,255,255,0.08)",
-      }}
-    >
-      {!err ? (
-        <img
-          src={src}
-          alt={alt}
-          onError={() => setErr(true)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      ) : (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "linear-gradient(135deg, rgba(233,30,140,0.15), rgba(156,39,176,0.1))",
-          }}
-        >
-          <span style={{ fontSize: 24, opacity: 0.3 }}>✦</span>
-        </div>
-      )}
+    <div style={{ borderRadius: 12, overflow: "hidden", aspectRatio: "1/1" }}>
+      {!err
+        ? <img src={src} alt={modelName} onError={() => setErr(true)}
+            style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        : <div className={fb(modelName)} style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ fontSize: 28, fontWeight: 900, opacity: .1, color: "#fff" }}>
+              {modelName.split(" ").map(w => w[0]).join("")}
+            </span>
+          </div>
+      }
     </div>
   );
 }
@@ -43,58 +27,28 @@ function GalleryThumb({ src, alt }) {
 function HeroImage({ model }) {
   const [err, setErr] = useState(false);
   return (
-    <div
-      style={{
-        position: "relative",
-        borderRadius: 24,
-        overflow: "hidden",
-        aspectRatio: "16/9",
-        background: "linear-gradient(160deg, rgba(233,30,140,0.2), rgba(156,39,176,0.15))",
-        border: "1px solid rgba(255,255,255,0.1)",
-        boxShadow: "0 16px 64px rgba(233,30,140,0.2)",
-      }}
-    >
-      {!err ? (
-        <img
-          src={model.heroImage || model.image}
-          alt={model.name}
-          onError={() => setErr(true)}
-          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-        />
-      ) : (
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <span style={{ fontSize: 64, opacity: 0.2 }}>✦</span>
-        </div>
-      )}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)",
-        }}
-      />
+    <div style={{
+      position: "relative", borderRadius: 24, overflow: "hidden",
+      aspectRatio: "16/9",
+      border: "1px solid rgba(255,255,255,0.1)",
+      boxShadow: "0 16px 64px rgba(233,30,140,0.2)",
+    }}>
+      {!err
+        ? <img src={model.heroImage || model.image} alt={model.name} onError={() => setErr(true)}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }} />
+        : <div className={fb(model.name)} style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ fontSize: 80, fontWeight: 900, opacity: .07, color: "#fff", letterSpacing: "-.04em" }}>
+              {model.name.split(" ").map(w => w[0]).join("")}
+            </span>
+          </div>
+      }
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)" }} />
       {model.isLive && (
-        <div
-          style={{
-            position: "absolute",
-            top: 20,
-            left: 20,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 7,
-            background: "rgba(255,59,92,0.92)",
-            borderRadius: 6,
-            padding: "6px 14px",
-          }}
-        >
+        <div style={{
+          position: "absolute", top: 20, left: 20,
+          display: "inline-flex", alignItems: "center", gap: 7,
+          background: "rgba(255,59,92,0.92)", borderRadius: 6, padding: "6px 14px",
+        }}>
           <div className="xh-live-dot" style={{ width: 8, height: 8 }} />
           <span style={{ color: "#fff", fontSize: 13, fontWeight: 800, letterSpacing: "0.08em" }}>EN VIVO</span>
         </div>
@@ -116,7 +70,7 @@ function SimilarCard({ model }) {
         cursor: "pointer",
         transition: "transform 0.25s, box-shadow 0.25s",
       }}
-      className="xh-model-card"
+      className="xh-card"
       onClick={() => navigate(`/model/${model.slug}`)}
     >
       <div style={{ position: "relative", aspectRatio: "3/4", overflow: "hidden" }}>
@@ -128,17 +82,11 @@ function SimilarCard({ model }) {
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />
         ) : (
-          <div
-            style={{
-              width: "100%",
-              height: "100%",
-              background: "linear-gradient(135deg, rgba(233,30,140,0.2), rgba(156,39,176,0.15))",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <span style={{ fontSize: 28, opacity: 0.3 }}>✦</span>
+          <div className={fb(model.name)}
+            style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span style={{ fontSize: 36, fontWeight: 900, opacity: .08, color: "#fff" }}>
+              {model.name.split(" ").map(w => w[0]).join("")}
+            </span>
           </div>
         )}
         <div
@@ -194,7 +142,7 @@ export default function ModelPage() {
           padding: 24,
         }}
       >
-        <span style={{ fontSize: 48 }}>✦</span>
+        <span style={{ fontSize: 48 }}>404</span>
         <h1 style={{ fontSize: 24, fontWeight: 800, margin: 0 }}>Modelo no encontrada</h1>
         <p style={{ color: "rgba(255,255,255,0.5)", margin: 0 }}>
           Este perfil no existe o fue removido.
@@ -315,7 +263,7 @@ export default function ModelPage() {
                   }}
                 >
                   {model.galleryImages.map((src, i) => (
-                    <GalleryThumb key={i} src={src} alt={`${model.name} - imagen ${i + 1}`} />
+                    <GalleryThumb key={i} src={src} modelName={model.name} />
                   ))}
                 </div>
               </div>

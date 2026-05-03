@@ -1,221 +1,160 @@
 /* ============================================================
-   XStream Home — scoped styles
-   All class names prefixed with xh- to avoid conflicts
+   XStream Home — scoped styles  (prefix: xh-)
    ============================================================ */
 
-/* Live pulsing dot */
+/* ── Live dot animation ─────────────────────────────────── */
 @keyframes xh-live-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.6); }
-  50% { opacity: 0.85; transform: scale(0.9); box-shadow: 0 0 0 4px rgba(255, 59, 92, 0); }
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(0.85); }
 }
-
 .xh-live-dot {
-  width: 8px;
-  height: 8px;
+  width: 8px; height: 8px;
   border-radius: 50%;
   background: #ff3b5c;
   flex-shrink: 0;
   animation: xh-live-pulse 1.4s ease-in-out infinite;
 }
 
-/* Glow pulse for hero orbs */
+/* ── Glow-float for hero orbs ───────────────────────────── */
 @keyframes xh-glow-float {
-  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
-  50% { transform: translateY(-20px) scale(1.05); opacity: 0.8; }
+  0%, 100% { transform: translateY(0)   scale(1);    opacity: 0.55; }
+  50%       { transform: translateY(-18px) scale(1.04); opacity: 0.75; }
 }
+.xh-glow-orb { animation: xh-glow-float 7s ease-in-out infinite; }
 
-.xh-glow-orb {
-  animation: xh-glow-float 6s ease-in-out infinite;
-}
-
-/* Buttons */
+/* ── Buttons ────────────────────────────────────────────── */
 .xh-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 12px;
-  border: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 12px; border: none;
   background: linear-gradient(135deg, #e91e8c 0%, #9c27b0 100%);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  color: #fff; font-size: 15px; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+  transition: opacity .2s, transform .2s, box-shadow .2s;
   white-space: nowrap;
-  box-shadow: 0 4px 24px rgba(233, 30, 140, 0.35);
+  box-shadow: 0 4px 24px rgba(233,30,140,.35);
 }
-.xh-btn-primary:hover {
-  opacity: 0.92;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(233, 30, 140, 0.5);
-}
+.xh-btn-primary:hover { opacity: .92; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(233,30,140,.5); }
 
 .xh-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 28px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.05);
+  color: #fff; font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: border-color .2s, background .2s, transform .2s;
   white-space: nowrap;
 }
-.xh-btn-outline:hover {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.08);
-  transform: translateY(-1px);
-}
+.xh-btn-outline:hover { border-color: rgba(255,255,255,.4); background: rgba(255,255,255,.09); transform: translateY(-1px); }
 
 .xh-btn-sm {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  border-radius: 8px;
-  border: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: 8px; border: none;
   background: linear-gradient(135deg, #e91e8c 0%, #9c27b0 100%);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  color: #fff; font-size: 13px; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+  transition: opacity .2s, transform .2s;
   white-space: nowrap;
 }
-.xh-btn-sm:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
+.xh-btn-sm:hover { opacity: .9; transform: translateY(-1px); }
 
 .xh-btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: transparent; color: rgba(255,255,255,.7);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  transition: border-color .2s, color .2s, background .2s;
   white-space: nowrap;
 }
-.xh-btn-ghost:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
-  background: rgba(255, 255, 255, 0.06);
-}
+.xh-btn-ghost:hover { border-color: rgba(255,255,255,.3); color: #fff; background: rgba(255,255,255,.06); }
 
-/* Model card */
-.xh-model-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* ── Nav link ────────────────────────────────────────────── */
+.xh-nav-link {
+  color: rgba(255,255,255,.6); text-decoration: none;
+  font-size: 14px; font-weight: 500;
+  transition: color .2s;
 }
-.xh-model-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 24px 64px rgba(233, 30, 140, 0.28) !important;
-}
+.xh-nav-link:hover { color: #fff; }
 
-/* Gallery */
-.xh-gallery-item {
-  position: relative;
-  overflow: hidden;
+/* ── Carousel card ──────────────────────────────────────── */
+.xh-card {
+  transition: transform .35s ease, box-shadow .35s ease;
   cursor: pointer;
+}
+.xh-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 28px 72px rgba(233,30,140,.28) !important;
+}
+
+/* ── Gallery masonry ────────────────────────────────────── */
+.xh-gallery-item {
+  break-inside: avoid;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  display: block;
 }
 .xh-gallery-item img {
-  transition: transform 0.5s ease;
+  width: 100%; display: block;
+  transition: transform .5s ease;
 }
-.xh-gallery-item:hover img {
-  transform: scale(1.06);
-}
-.xh-gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px;
-}
-.xh-gallery-item:hover .xh-gallery-overlay {
-  opacity: 1;
-}
+.xh-gallery-item:hover img { transform: scale(1.05); }
 
-/* Carousel */
+.xh-gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.25) 50%, transparent 100%);
+  opacity: 0; transition: opacity .3s ease;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 18px;
+}
+.xh-gallery-item:hover .xh-gallery-overlay { opacity: 1; }
+
+/* ── Carousel scroll ────────────────────────────────────── */
 .xh-carousel-track {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+  scrollbar-width: none; -ms-overflow-style: none;
 }
-.xh-carousel-track::-webkit-scrollbar {
-  display: none;
-}
+.xh-carousel-track::-webkit-scrollbar { display: none; }
 
 .xh-carousel-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: #fff; cursor: pointer;
+  transition: background .2s, border-color .2s, transform .2s;
   flex-shrink: 0;
 }
 .xh-carousel-btn:hover {
-  background: rgba(233, 30, 140, 0.2);
-  border-color: rgba(233, 30, 140, 0.5);
-  transform: scale(1.05);
+  background: rgba(233,30,140,.2);
+  border-color: rgba(233,30,140,.5);
+  transform: scale(1.06);
 }
-.xh-carousel-btn:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-  transform: none;
-}
+.xh-carousel-btn:disabled { opacity: .3; cursor: not-allowed; transform: none; }
 
-/* Nav link hover */
-.xh-nav-link {
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-.xh-nav-link:hover {
-  color: #fff;
-}
-
-/* Editorial card */
+/* ── Editorial card ─────────────────────────────────────── */
 .xh-editorial-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform .3s ease, box-shadow .3s ease;
   cursor: pointer;
 }
-.xh-editorial-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
-}
+.xh-editorial-card:hover { transform: translateY(-5px); box-shadow: 0 20px 56px rgba(0,0,0,.45) !important; }
 
-/* Tag badge */
+/* ── Tag badge ──────────────────────────────────────────── */
 .xh-tag {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  display: inline-block; padding: 2px 8px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; letter-spacing: .05em;
   text-transform: uppercase;
 }
+
+/* ── Gradient fallback (rich moody backgrounds) ─────────── */
+.xh-fallback-0 { background: linear-gradient(160deg, #1a0a2e 0%, #16213e 45%, #0f3460 100%); }
+.xh-fallback-1 { background: linear-gradient(160deg, #2d001a 0%, #1a000e 45%, #4a0030 100%); }
+.xh-fallback-2 { background: linear-gradient(160deg, #0a1628 0%, #0d2137 45%, #162d4d 100%); }
+.xh-fallback-3 { background: linear-gradient(160deg, #1c0a2e 0%, #2d1545 45%, #1a0a22 100%); }
+.xh-fallback-4 { background: linear-gradient(160deg, #280020 0%, #3d0030 45%, #5a0045 100%); }
+.xh-fallback-5 { background: linear-gradient(160deg, #1a0a14 0%, #2d1020 45%, #400015 100%); }
+.xh-fallback-6 { background: linear-gradient(160deg, #090d1f 0%, #0e1a38 45%, #1a2a50 100%); }
+.xh-fallback-7 { background: linear-gradient(160deg, #1a0528 0%, #2e0e40 45%, #190524 100%); }
