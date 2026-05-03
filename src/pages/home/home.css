@@ -1,0 +1,221 @@
+/* ============================================================
+   XStream Home — scoped styles
+   All class names prefixed with xh- to avoid conflicts
+   ============================================================ */
+
+/* Live pulsing dot */
+@keyframes xh-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 59, 92, 0.6); }
+  50% { opacity: 0.85; transform: scale(0.9); box-shadow: 0 0 0 4px rgba(255, 59, 92, 0); }
+}
+
+.xh-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff3b5c;
+  flex-shrink: 0;
+  animation: xh-live-pulse 1.4s ease-in-out infinite;
+}
+
+/* Glow pulse for hero orbs */
+@keyframes xh-glow-float {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-20px) scale(1.05); opacity: 0.8; }
+}
+
+.xh-glow-orb {
+  animation: xh-glow-float 6s ease-in-out infinite;
+}
+
+/* Buttons */
+.xh-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #e91e8c 0%, #9c27b0 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 24px rgba(233, 30, 140, 0.35);
+}
+.xh-btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(233, 30, 140, 0.5);
+}
+
+.xh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.xh-btn-outline:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.xh-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #e91e8c 0%, #9c27b0 100%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+.xh-btn-sm:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.xh-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  white-space: nowrap;
+}
+.xh-btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Model card */
+.xh-model-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.xh-model-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 64px rgba(233, 30, 140, 0.28) !important;
+}
+
+/* Gallery */
+.xh-gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.xh-gallery-item img {
+  transition: transform 0.5s ease;
+}
+.xh-gallery-item:hover img {
+  transform: scale(1.06);
+}
+.xh-gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
+.xh-gallery-item:hover .xh-gallery-overlay {
+  opacity: 1;
+}
+
+/* Carousel */
+.xh-carousel-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.xh-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.xh-carousel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  flex-shrink: 0;
+}
+.xh-carousel-btn:hover {
+  background: rgba(233, 30, 140, 0.2);
+  border-color: rgba(233, 30, 140, 0.5);
+  transform: scale(1.05);
+}
+.xh-carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Nav link hover */
+.xh-nav-link {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.xh-nav-link:hover {
+  color: #fff;
+}
+
+/* Editorial card */
+.xh-editorial-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+.xh-editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Tag badge */
+.xh-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

@@ -10,6 +10,8 @@ import SessionExpiredHandler from "components/SessionExpiredHandler";
 import CountrySelectPage from "./pages/country-select";
 import BusinessRegistration from './pages/business-registration';
 import LandingPage from './pages/landing-page';
+import HomePage from './pages/home';
+import ModelPage from './pages/model';
 import BusinessConfiguration from './pages/business-configuration';
 import CompleteBusinessSetupPage from './pages/complete-business-setup';
 import ProductManagement from './pages/product-management';
@@ -89,7 +91,8 @@ const Routes = () => {
         <RouterRoutes>
           <Route element={<AnimatedLayout />}>
             <Route path="/billing/dlocal/return" element={<DLocalReturnPage />} />
-			<Route path="/" element={<GoRootEntry />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/model/:slug" element={<ModelPage />} />
             <Route path="/elegir-pais" element={<CountrySelectPage />} />
             <Route path="/business-registration" element={<BusinessRegistration />} />
             <Route path="/register" element={<BusinessRegistration />} />
